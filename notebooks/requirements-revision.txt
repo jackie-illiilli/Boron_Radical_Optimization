@@ -1,0 +1,14 @@
+# Core versions observed in the tested Python 3.12.7 environment.
+# The original root requirements/environment files are unchanged.
+numpy==2.5.0
+pandas==2.2.3
+openpyxl==3.1.5
+scikit-learn==1.5.2
+scipy==1.16.3
+catboost==1.2.10
+matplotlib==3.9.2
+joblib==1.4.2
+threadpoolctl==3.5.0
+nbformat==5.10.4
+nbclient==0.10.2
+ipykernel==6.29.5

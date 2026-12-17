@@ -1,0 +1,11 @@
+﻿experiment_id,ucb_rank,candidate_id,B_Index,S_Index,ini_Index,sol_Index,eqs,Cl_Index,Cl_Atomid,B_Smiles,S_Smiles,ini_Smiles,sol_Smiles,sol_name,yield_para_percent,yield_ortho_percent,measurement_notes
+S3_MT_corrected_R07_01,1,69627,6,2005,4000,3007,2.0,5002,17,[BH2-][n+]1ccc(N(C)C)cc1,CC(C)c1cc(C(C)C)c(S)c(C(C)C)c1,CC(C)(C#N)/N=N/C(C)(C)C#N,CN(C)C=O,DMF,,,
+S3_MT_corrected_R07_02,2,18214,6,2000,4000,3007,1.5,5002,17,[BH2-][n+]1ccc(N(C)C)cc1,Sc1ccccc1,CC(C)(C#N)/N=N/C(C)(C)C#N,CN(C)C=O,DMF,,,
+S3_MT_corrected_R07_03,3,21243,6,2005,4000,3010,1.5,5002,17,[BH2-][n+]1ccc(N(C)C)cc1,CC(C)c1cc(C(C)C)c(S)c(C(C)C)c1,CC(C)(C#N)/N=N/C(C)(C)C#N,CS(C)=O,DMSO,,,
+S3_MT_corrected_R07_04,4,9147,6,2005,4000,3003,1.5,5002,17,[BH2-][n+]1ccc(N(C)C)cc1,CC(C)c1cc(C(C)C)c(S)c(C(C)C)c1,CC(C)(C#N)/N=N/C(C)(C)C#N,CC#N,CH3CN,,,
+S3_MT_corrected_R07_05,5,18216,6,2002,4000,3007,1.5,5002,17,[BH2-][n+]1ccc(N(C)C)cc1,Sc1ccccc1Cl,CC(C)(C#N)/N=N/C(C)(C)C#N,CN(C)C=O,DMF,,,
+S3_MT_corrected_R07_06,6,70299,6,2005,4002,3007,2.0,5002,17,[BH2-][n+]1ccc(N(C)C)cc1,CC(C)c1cc(C(C)C)c(S)c(C(C)C)c1,CC(C)(C)OOC(C)(C)C,CN(C)C=O,DMF,,,
+S3_MT_corrected_R07_07,7,69622,6,2000,4000,3007,2.0,5002,17,[BH2-][n+]1ccc(N(C)C)cc1,Sc1ccccc1,CC(C)(C#N)/N=N/C(C)(C)C#N,CN(C)C=O,DMF,,,
+S3_MT_corrected_R07_08,8,121035,6,2005,4000,3007,2.5,5002,17,[BH2-][n+]1ccc(N(C)C)cc1,CC(C)c1cc(C(C)C)c(S)c(C(C)C)c1,CC(C)(C#N)/N=N/C(C)(C)C#N,CN(C)C=O,DMF,,,
+S3_MT_corrected_R07_09,9,9041,23,2011,4008,3002,1.5,5002,17,[BH2-]c1n(C)c2cc(OC)ccc2[n+]1C,COC(=O)CCS,CC(C)(OOC(C)(C)c1ccccc1)c1ccccc1,Cc1ccccc1,PhMe,,,
+S3_MT_corrected_R07_10,10,24267,6,2005,4000,3011,1.5,5002,17,[BH2-][n+]1ccc(N(C)C)cc1,CC(C)c1cc(C(C)C)c(S)c(C(C)C)c1,CC(C)(C#N)/N=N/C(C)(C)C#N,CCO,EtOH,,,

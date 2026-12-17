@@ -80,7 +80,7 @@ def mol_to_xyz(mol, atom_list=None, position_list=None, file_dir="test.xyz",titl
     if mol is None and (atom_list is None or position_list is None):
         print("mol, atom_list/position_list must contain one")
         return None 
-    file_dir = file_dir.split(".")[0]
+    file_dir = os.path.splitext(file_dir)[0]
     if mol is not None:
         atom_num = mol.GetNumAtoms()
         atom_list = [atom.GetSymbol() for atom in mol.GetAtoms()]

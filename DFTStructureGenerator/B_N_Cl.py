@@ -210,7 +210,7 @@ def collection_dft_single(result_path, mol_dir, dft_dir, spe_dir):
             if len(spe_files) == 0:
                 print(smiles, Index, "OPT Error")
                 continue
-            conf_id = int(opt_file.split('.')[0].split("_")[-1])
+            conf_id = int(os.path.splitext(os.path.basename(opt_file))[0].rsplit("_", 1)[-1])
             spe_file = spe_files[0]
             spe = mol_manipulation.logfile_process.Logfile(spe_file)
             electric_energy = spe.all_engs[0]

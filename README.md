@@ -12,16 +12,16 @@ The project combines physical-organic reaction descriptors with hierarchical act
 
 ## Search-space definition
 
-The initially enumerated library contained 222,768 combinations constructed from 26 borane-Lewis base candidates, 14 thiols, 17 solvent systems, 9 initiators, and 4 borane loadings. Across the main workflow, CatBoost models and uncertainty-guided acquisition were used to navigate this curated space with 270 experiments and identify complementary condition sets for meta-, ortho-, and para-selective dechlorinative functionalization.
+The nominal library contained 222,768 combinations of 26 borane–Lewis base candidates, 14 thiols, 17 solvent systems, 9 initiators and 4 borane loadings. Two unavailable boranes reduced the feasible space to 205,632 conditions. The hierarchical campaign recorded 270 conditions. The final archived model used 257 records after excluding 13 incomplete records. The historical archive retains two zero codes for untested borane 17 conditions. The retrospective validation uses 259 SI records and excludes both conditions.
 
 ## Repository layout
 
 ```text
 .
-|-- demo.py                          # Fast end-to-end modelling demo
-|-- Bayesian Optimization.ipynb      # Active-learning selection and optimization figures
-|-- Calculate PhysOrg.ipynb          # Descriptor provenance; DFT reruns are optional
-|-- Modelling&Validation.ipynb       # Validation, classification, importance, and PySR
+|-- Revision.md                      # Review questions, model catalog and run commands
+|-- notebooks/01–04                  # Stage-specific BO and transfer notebooks
+|-- notebooks/00_calculate_physorg.ipynb          # Descriptor provenance; DFT reruns are optional
+|-- notebooks/05_modelling_validation.ipynb       # Regression, classification and feature importance
 |-- DFTStructureGenerator/           # Local DFT/structure/descriptor utilities
 |-- Data/
 |   |-- Reactants.csv                # Original reagent list
@@ -29,17 +29,11 @@ The initially enumerated library contained 222,768 combinations constructed from
 |   |-- PhysOrgdes_new.pkl           # Physical-organic reagent descriptors
 |   |-- Cldes_new.pkl                # Chloroarene/site descriptors
 |   |-- Fingerprint.pkl              # Fingerprint baseline descriptors
-|   |-- Iteration/                   # Hierarchical active-learning history
-|   `-- Iteration2/                  # Transfer-learning experiments
-|-- Figure/                          # Generated manuscript-facing figures
-|-- docs/
-|   |-- ALGORITHM.md                 # Detailed algorithm and pseudocode
-|   |-- CODE_CHECKLIST_STATUS.md     # Nature checklist status and remaining actions
-|   |-- Manuscript dechlorination.docx
-|   `-- README_CN.md                 # Chinese repository guide
+|   |-- Iteration/                   # Original recommendations and feedback
+|   `-- revision/                    # SI data, predictions and direct S3 campaign
+|-- Figure/                          # Manuscript figures
 |-- environment.yml                  # Reproducible conda environment
 |-- requirements.txt                 # Core pip dependencies
-|-- requirements-analysis-optional.txt # Optional PySR dependency
 `-- requirements-dft-optional.txt    # Optional descriptor-regeneration dependencies
 ```
 
@@ -49,15 +43,14 @@ The initially enumerated library contained 222,768 combinations constructed from
 
 - Python 3.12; the environment is named `main_py3_12`.
 - Dependency versions and compatibility ranges are specified in `environment.yml` and `requirements.txt`.
-- No GPU or other non-standard hardware is required. The demo and model-validation workflow run on a conventional 64-bit desktop CPU; 8 GB RAM is recommended.
+- No GPU or other non-standard hardware is required. The archived benchmark and model-validation workflow run on a conventional 64-bit desktop CPU; 8 GB RAM is recommended.
 - The code has been tested on Windows 10 Pro 64-bit, build 19045. A fresh installation from `environment.yml` was verified with Python 3.12.13, NumPy 1.26.4, pandas 2.3.3, openpyxl 3.1.5, scikit-learn 1.6.1, CatBoost 1.2.7, RDKit 2024.09.6, Matplotlib 3.10.9, seaborn 0.13.2, tqdm 4.70.0, JupyterLab 4.6.3, Notebook 7.6.2, and ipykernel 6.31.0.
 - Linux and macOS have not yet been independently tested.
 
 ### Optional workflows
 
-- Symbolic regression requires `requirements-analysis-optional.txt` and a working Julia installation managed by PySR. This is not required for the demo or the core CatBoost results.
 - Descriptor regeneration requires `requirements-dft-optional.txt`, xTB/CREST, Gaussian, and access to the original quantum-chemistry files and paths. External quantum-chemistry executables are not bundled or licensed by this repository.
-- The default manuscript-level reproduction starts from the included descriptor caches and does not require xTB, CREST, Gaussian, Julia, a GPU, or a computing cluster.
+- The default manuscript-level reproduction starts from the included descriptor caches and does not require xTB, CREST, Gaussian, a GPU, or a computing cluster.
 
 ## Installation guide
 
@@ -89,42 +82,15 @@ Start notebooks from the repository root so that relative paths resolve correctl
 jupyter lab
 ```
 
-## Demo
+## Quick reproduction
 
-The demo loads the final experimental results and cached descriptors, constructs the same 82-column physical-organic representation used by the modelling workflow, and performs deterministic five-fold CatBoost cross-validation with a reduced iteration count.
-
-Run:
+From the repository root, rebuild the reported results using the included predictions and experimental records.
 
 ```bash
-python demo.py
+python notebooks/benchmark.py archive
 ```
 
-Input data:
-
-- `Data/Iteration/Result_sum_00022.xlsx`
-- `Data/PhysOrgdes_new.pkl`
-- `Data/Cldes_new.pkl`
-
-Expected terminal output and `demo_output/metrics.json` contents, allowing for small platform-level floating-point differences:
-
-```text
-samples: 257
-features: 82
-mean_r2: approximately 0.692
-mean_mae_percentage_points: approximately 9.88
-classification_accuracy at the 20% yield threshold: approximately 0.864
-classification_f1: approximately 0.900
-```
-
-The source workbook contains 270 experimental rows; 257 complete cases remain after the same `dropna()` preprocessing used by the notebooks. On the tested desktop (Intel Core i5-13600K), the demo required about 6 seconds including conda process startup and about 1.5 seconds inside Python.
-
-To reproduce the manuscript-scale 10,000-iteration validation setting with the same demo entry point:
-
-```bash
-python demo.py --iterations 10000 --output demo_output/metrics_10000.json
-```
-
-The tested result was mean R2 = 0.7009989 and mean MAE = 9.6753 percentage points; the end-to-end runtime was about 29 seconds on the test machine.
+The command verifies 101,220 predictions across 2,000 folds, then writes 38 rows for Table S12 and three cumulative endpoints for Table S13. It also rebuilds the site distributions and descriptor ablations. See the generated files in `outputs/revision/SI_38/si_259/archive/`. The archived results require no graph training or descriptor generation.
 
 ## Running the workflow on compatible data
 
@@ -160,39 +126,48 @@ X, y = B_N_Cl.descriptor_generator(
 )
 ```
 
-New reagents or substrates that are absent from the caches require descriptor generation. That advanced path depends on external quantum-chemistry software and must be configured for the user's local installation; it is documented for provenance in `Calculate PhysOrg.ipynb` but is not part of the standard reproduction workflow.
+New reagents or substrates that are absent from the caches require descriptor generation. That advanced path depends on external quantum-chemistry software and must be configured for the user's local installation; it is documented for provenance in `notebooks/00_calculate_physorg.ipynb` but is not part of the standard reproduction workflow.
+
+## Revision model evaluation
+
+[Revision.md](Revision.md) maps reviewer questions to the code and data for [Table S12](Data/revision/benchmark_summaries/Table_S12.csv), [Table S13](Data/revision/benchmark_summaries/Table_S13.csv), the descriptor analyses and direct S3 optimization. The [SI data guide](Data/revision/benchmark_summaries/README.md) describes the 259 labels, including 11 trace or upper-limit codes. See the [training instructions](Revision.md#refit-the-models) for fresh fits.
 
 ## Manuscript-result reproduction
 
-### 1. Model validation and interpretation
+### 1. Descriptor provenance
 
-Open `Modelling&Validation.ipynb` and run the core CatBoost sections using `Data/Iteration/Result_sum_00022.xlsx`, `Data/PhysOrgdes_new.pkl`, and `Data/Cldes_new.pkl`. The fixed settings are five shuffled folds (`random_state=1`) and CatBoost models with 10,000 iterations, depth 2, and `random_seed=0`.
-
-Expected core regression results are mean R2 approximately 0.701 and mean MAE approximately 9.68 percentage points. Subsequent cells generate:
-
-- `Data/Correlation_matrix.csv`
-- `Data/Feature_Importance.csv`
-- `Figure/Feature_Importance.png`
-
-The PySR cells are optional and require the separate analysis dependency plus Julia.
+`notebooks/00_calculate_physorg.ipynb` documents how reactant descriptors and fingerprint caches were generated. For standard reproduction, run only the cache-based analysis paths. Do not run the xTB/Gaussian sections unless the external programs, source calculation files, and local paths have been configured.
 
 ### 2. Hierarchical active-learning recommendation
 
-Open `Bayesian Optimization.ipynb`. The notebook reconstructs all 205,632 feasible candidate conditions, loads the cached descriptors, trains the uncertainty-aware CatBoost model, and selects a diverse batch of ten conditions. Historical main-search results are stored in `Data/Iteration/`; transfer-learning results are stored in `Data/Iteration2/`.
+Use the four independent entries in `notebooks/`: `01_BO_meta.ipynb`, `02_BO_ortho.ipynb`, `03_BO_para.ipynb`, and `04_BO_transfer.ipynb`. Each exposes its own training data, target site, exclusions, acquisition settings, and output step. Shared implementation is in `notebooks/bo_workflow.py`.
 
-Before generating a recommendation, set `Times`, `Cl`, and `Cl_atomid` to the intended historical or new stage. Recommendation cells write new picker arrays and CSV files, so use a copy of the repository when replaying earlier iterations. The active-learning pseudocode and parameter definitions are in `docs/ALGORITHM.md`.
+See [BO refactoring notes](notebooks/BO_REFACTOR.md) for configuration, migration inputs and differences from the legacy selection implementation. The 2026-11-18 refactoring has not been executed or validated.
 
-### 3. Descriptor provenance
+### 3. Model validation and interpretation
 
-`Calculate PhysOrg.ipynb` documents how reactant descriptors and fingerprint caches were generated. For standard reproduction, run only the cache-based analysis paths. Do not run the xTB/Gaussian sections unless the external programs, source calculation files, and local paths have been configured.
+Open `notebooks/05_modelling_validation.ipynb` and run the core CatBoost sections using `Data/revision/benchmark_summaries/reference_inputs/Result_sum_00022.xlsx`, `Data/PhysOrgdes_new.pkl`, and `Data/Cldes_new.pkl`. The fixed settings are five shuffled folds (`random_state=1`) and CatBoost models with 10,000 iterations, depth 2, and `random_seed=0`.
+
+Expected core regression results are mean R2 approximately 0.701 and mean MAE approximately 9.68 percentage points. Subsequent cells generate:
+
+- `selected_feature_correlations.csv`
+- `exploratory_feature_importance.csv`
+- `exploratory_feature_importance.png`
+
+These files are saved in a new run directory under `outputs/modelling_validation/`.
+
+### 4. Cumulative evaluation
+
+Run `python notebooks/benchmark.py trajectory` to evaluate the 23 scheduled prefixes using finalized SI labels and split seed 1. The stage endpoints have 111, 169 and 259 records. Use [notebook 06](notebooks/06_reproduce_model_results.ipynb) only for the historical series with 110, 167 and 257 records. The [notebook index](notebooks/README.md) separates these fits from the ten-seed results.
 
 ## Data notes
 
-- `Data/Iteration/first_Data.csv` contains the initial 50 randomly selected conditions.
+See the [experimental round and file index](Data/Iteration/README.md) for batch sheets, cumulative measurements, selection indices and stage filters.
+
+- `Data/Iteration/first_Data.csv` contains the initial 50 diversity-selected conditions.
 - `Data/Iteration/data_*.csv` contain recommended experimental batches from the main hierarchical search.
 - `Data/Iteration/Result_sum_*.xlsx` contain cumulative experimental results used for model fitting.
 - `Data/Iteration/drop_n.pkl` and `drop_p.pkl` store masks for excluding stronger reactivity windows.
-- `Data/Iteration2/` stores transfer-learning batches for a shifted substrate space.
 
 ## Code and data availability
 
@@ -202,4 +177,4 @@ The source code is released under the OSI-approved BSD 3-Clause License. See `LI
 
 ## Version-control hygiene
 
-Generated runtime folders such as `demo_output/`, `catboost_info/`, `outputs/`, Python bytecode caches, office lock files, and scratch outputs are ignored by git. Source code, notebooks, manuscript-facing data, descriptor caches, and figures required for reproduction should remain version controlled.
+Generated runtime folders such as `catboost_info/`, `outputs/`, Python bytecode caches, office lock files, and scratch outputs are ignored by git. Source code, notebooks, manuscript-facing data, descriptor caches, and figures required for reproduction should remain version controlled.

@@ -1,0 +1,7 @@
+# Python 3.12. Use a separate environment for the fingerprint notebooks.
+-r ../requirements.txt
+rdkit==2024.3.3
+catboost==1.2.10
+scikit-learn==1.5.2
+joblib==1.4.2
+scikit-fingerprints @ git+https://github.com/scikit-fingerprints/scikit-fingerprints.git@90fd08893277da8a71525dd17ef161ac2dd26cd4

@@ -1,0 +1,117 @@
+[
+  {
+    "snapshot": 0,
+    "reference_mean_r2": -2.541829782945582,
+    "reference_mean_mae_pp": 2.780736329232563
+  },
+  {
+    "snapshot": 1,
+    "reference_mean_r2": -0.023590584007627237,
+    "reference_mean_mae_pp": 5.878256384106833
+  },
+  {
+    "snapshot": 2,
+    "reference_mean_r2": -0.5046912022182373,
+    "reference_mean_mae_pp": 8.561698656816088
+  },
+  {
+    "snapshot": 3,
+    "reference_mean_r2": 0.4672065446712182,
+    "reference_mean_mae_pp": 9.121178157725138
+  },
+  {
+    "snapshot": 4,
+    "reference_mean_r2": 0.7123487736653658,
+    "reference_mean_mae_pp": 7.467771539358902
+  },
+  {
+    "snapshot": 5,
+    "reference_mean_r2": 0.6706388633918356,
+    "reference_mean_mae_pp": 8.471388872188449
+  },
+  {
+    "snapshot": 6,
+    "reference_mean_r2": 0.7386532143068321,
+    "reference_mean_mae_pp": 8.514755280570691
+  },
+  {
+    "snapshot": 7,
+    "reference_mean_r2": 0.7022277015086533,
+    "reference_mean_mae_pp": 9.932662893530736
+  },
+  {
+    "snapshot": 8,
+    "reference_mean_r2": 0.6925554127721333,
+    "reference_mean_mae_pp": 10.263302903725254
+  },
+  {
+    "snapshot": 9,
+    "reference_mean_r2": 0.7953203946721138,
+    "reference_mean_mae_pp": 8.982792932546683
+  },
+  {
+    "snapshot": 10,
+    "reference_mean_r2": 0.7198775433564018,
+    "reference_mean_mae_pp": 10.71302486002368
+  },
+  {
+    "snapshot": 11,
+    "reference_mean_r2": 0.772141674944623,
+    "reference_mean_mae_pp": 10.087124167832169
+  },
+  {
+    "snapshot": 12,
+    "reference_mean_r2": 0.7807233309909657,
+    "reference_mean_mae_pp": 9.9122086841613
+  },
+  {
+    "snapshot": 13,
+    "reference_mean_r2": 0.7840174923243334,
+    "reference_mean_mae_pp": 9.826741605443058
+  },
+  {
+    "snapshot": 14,
+    "reference_mean_r2": 0.792071088631935,
+    "reference_mean_mae_pp": 9.603780687086
+  },
+  {
+    "snapshot": 15,
+    "reference_mean_r2": 0.7710275337809499,
+    "reference_mean_mae_pp": 9.744490791658828
+  },
+  {
+    "snapshot": 16,
+    "reference_mean_r2": 0.7764929025862083,
+    "reference_mean_mae_pp": 9.538977881168368
+  },
+  {
+    "snapshot": 17,
+    "reference_mean_r2": 0.8007076046213392,
+    "reference_mean_mae_pp": 9.063244484825072
+  },
+  {
+    "snapshot": 18,
+    "reference_mean_r2": 0.7973005828971461,
+    "reference_mean_mae_pp": 8.747954536255719
+  },
+  {
+    "snapshot": 19,
+    "reference_mean_r2": 0.7440550495659706,
+    "reference_mean_mae_pp": 9.140460891281943
+  },
+  {
+    "snapshot": 20,
+    "reference_mean_r2": 0.7806170845564575,
+    "reference_mean_mae_pp": 8.53682421124859
+  },
+  {
+    "snapshot": 21,
+    "reference_mean_r2": 0.7315462452723719,
+    "reference_mean_mae_pp": 9.30677736897845
+  },
+  {
+    "snapshot": 22,
+    "reference_mean_r2": 0.7009988889777323,
+    "reference_mean_mae_pp": 9.675323166591513
+  }
+]

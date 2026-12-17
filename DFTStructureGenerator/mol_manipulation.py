@@ -692,7 +692,7 @@ def error_improve(target_dir, mol_dir, file_name, dust_bin='dust_bin', improve_d
                     if not os.path.isdir(improve_dir_):
                         os.mkdir(improve_dir_) 
                     shutil.move(log_file, new_log_name)
-                    gjf_file = log_file.split(".")[0] + ".gjf"
+                    gjf_file = os.path.splitext(log_file)[0] + ".gjf"
                     new_gjf_name = improve_dir_ + "/" + os.path.split(gjf_file)[-1] 
                     shutil.move(gjf_file, new_gjf_name)
                     continue

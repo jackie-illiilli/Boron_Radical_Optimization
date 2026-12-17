@@ -105,7 +105,7 @@ def xtb_write_xyz(mol, atom_list=None, position_list=None, xtb_dir='xtb_process/
     xyz_files = FormatConverter.mol_to_xyz(mol, atom_list, position_list, file_dir=xtb_dir + "%s.xyz" % smiles_name)
     file_dirs = []
     for eachfile in xyz_files:
-        new_path = eachfile.split(".")[0] + "/"
+        new_path = os.path.splitext(eachfile)[0] + "/"
         if not os.path.isdir(new_path):
             os.mkdir(new_path)
         shutil.move(eachfile, new_path + os.path.split(eachfile)[1])
@@ -340,7 +340,7 @@ def after_xtb(mol, xtb_dir="xtb_process", save_dir="xtb_result", conf_limit=3, r
     """
     mol_str = os.path.split(xtb_dir)[-1][:-2]
     if charge == None:
-        charge = int(xtb_dir.split("\\")[-2].split("_")[-2])
+        charge = int(os.path.basename(os.path.dirname(xtb_dir)).split("_")[-2])
     if not os.path.isfile(xtb_dir + "/crest_best.xyz"):
         print("mol_str:%s didn't find crest_best!" % (mol_str))
         # xtb_files = glob.glob(xtb_dir + '/id*.xyz')
