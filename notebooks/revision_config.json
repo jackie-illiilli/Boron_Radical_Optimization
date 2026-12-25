@@ -1,0 +1,23 @@
+{
+  "catboost": {
+    "iterations": 10000,
+    "depth": 2,
+    "random_seed": 0
+  },
+  "random_cv_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "threshold_percent": 20.0,
+  "preprocessing": "SI scheduled prefix, exclude unreported outcomes, retain documented trace and limit codes",
+  "tuning": "none; fixed configurations specified before evaluation",
+  "n_jobs": 4
+}

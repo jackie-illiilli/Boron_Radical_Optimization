@@ -1,0 +1,11 @@
+﻿experiment_id,ucb_rank,candidate_id,B_Index,S_Index,ini_Index,sol_Index,eqs,Cl_Index,Cl_Atomid,B_Smiles,S_Smiles,ini_Smiles,sol_Smiles,sol_name,yield_para_percent,yield_ortho_percent,measurement_notes
+S3_MT_corrected_R03_01,1,113643,6,2005,4005,3003,2.5,5002,17,[BH2-][n+]1ccc(N(C)C)cc1,CC(C)c1cc(C(C)C)c(S)c(C(C)C)c1,O=C(OOC(=O)c1ccccc1)c1ccccc1,CC#N,CH3CN,,,
+S3_MT_corrected_R03_02,2,165051,6,2005,4005,3003,3.0,5002,17,[BH2-][n+]1ccc(N(C)C)cc1,CC(C)c1cc(C(C)C)c(S)c(C(C)C)c1,O=C(OOC(=O)c1ccccc1)c1ccccc1,CC#N,CH3CN,,,
+S3_MT_corrected_R03_03,3,113310,6,2008,4004,3003,2.5,5002,17,[BH2-][n+]1ccc(N(C)C)cc1,COC(=O)c1ccccc1S,CCCCCCCCCCCC(=O)OOC(=O)CCCCCCCCCCC,CC#N,CH3CN,,,
+S3_MT_corrected_R03_04,4,113307,6,2005,4004,3003,2.5,5002,17,[BH2-][n+]1ccc(N(C)C)cc1,CC(C)c1cc(C(C)C)c(S)c(C(C)C)c1,CCCCCCCCCCCC(=O)OOC(=O)CCCCCCCCCCC,CC#N,CH3CN,,,
+S3_MT_corrected_R03_05,5,113646,6,2008,4005,3003,2.5,5002,17,[BH2-][n+]1ccc(N(C)C)cc1,COC(=O)c1ccccc1S,O=C(OOC(=O)c1ccccc1)c1ccccc1,CC#N,CH3CN,,,
+S3_MT_corrected_R03_06,6,122381,6,2007,4004,3007,2.5,5002,17,[BH2-][n+]1ccc(N(C)C)cc1,Cc1cccc(C)c1S,CCCCCCCCCCCC(=O)OOC(=O)CCCCCCCCCCC,CN(C)C=O,DMF,,,
+S3_MT_corrected_R03_07,7,122374,6,2000,4004,3007,2.5,5002,17,[BH2-][n+]1ccc(N(C)C)cc1,Sc1ccccc1,CCCCCCCCCCCC(=O)OOC(=O)CCCCCCCCCCC,CN(C)C=O,DMF,,,
+S3_MT_corrected_R03_08,8,122384,6,2010,4004,3007,2.5,5002,17,[BH2-][n+]1ccc(N(C)C)cc1,COc1ccc(CS)cc1,CCCCCCCCCCCC(=O)OOC(=O)CCCCCCCCCCC,CN(C)C=O,DMF,,,
+S3_MT_corrected_R03_09,9,122382,6,2008,4004,3007,2.5,5002,17,[BH2-][n+]1ccc(N(C)C)cc1,COC(=O)c1ccccc1S,CCCCCCCCCCCC(=O)OOC(=O)CCCCCCCCCCC,CN(C)C=O,DMF,,,
+S3_MT_corrected_R03_10,10,122378,6,2004,4004,3007,2.5,5002,17,[BH2-][n+]1ccc(N(C)C)cc1,Fc1ccc(S)c(F)c1,CCCCCCCCCCCC(=O)OOC(=O)CCCCCCCCCCC,CN(C)C=O,DMF,,,

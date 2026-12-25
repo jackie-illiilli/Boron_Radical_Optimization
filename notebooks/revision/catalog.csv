@@ -1,0 +1,38 @@
+group,model,representation
+base,Legacy_DFT_numeric_eq,DFT (Ours)
+base,All_OneHot,All one-hot
+skfp,Morgan3_OneHot_site_solvent,Morgan
+skfp,Avalon,Avalon
+skfp,PubChem,PubChem
+skfp,MAP4_bit,MAP4_bit
+skfp,ErG_fuzzy,ErG_fuzzy
+skfp,Pharmacophore2D,Pharmacophore2D
+skfp,SECFP_R3,SECFP_R3
+extended,Autocorr,Autocorr
+extended,E3FP,E3FP
+extended,EState,EState
+extended,ElectroShape,ElectroShape
+extended,FunctionalGroups,FunctionalGroups
+extended,GETAWAY,GETAWAY
+extended,GhoseCrippen,GhoseCrippen
+extended,KlekotaRoth,KlekotaRoth
+extended,Laggner,Laggner
+extended,Layered,Layered
+extended,Lingo,Lingo
+extended,MHFP,MHFP
+extended,MORSE,MORSE
+extended,MQNs,MQNs
+extended,Mordred,Mordred
+extended,Pattern,Pattern
+extended,PhysiochemicalProperties,PhysiochemicalProperties
+extended,RDF,RDF
+extended,RDKit2DDescriptors,RDKit2DDescriptors
+extended,USRCAT,USRCAT
+extended,USR,USR
+extended,VSA,VSA
+extended,WHIM,WHIM
+extended,Autocorr_3D,Autocorr_3D
+extended,AtomPair_3D,AtomPair_3D
+extended,Pharmacophore_3D,Pharmacophore_3D
+extended,Mordred_3D,Mordred_3D
+chemprop,Chemprop_DMPNN3_OneHot,Chemprop (D-MPNN)
