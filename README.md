@@ -1,6 +1,6 @@
 # Reactivity-guided hierarchical active learning enables sequential radical dechlorination of polychloroarenes
 
-
+[![DOI](https://zenodo.org/badge/github/1511150942.svg)](https://doi.org/10.5281/zenodo.25625060)
 This repository contains the experimental records, molecular descriptors, notebooks and supporting code for the study. The project combines physical-organic descriptors with hierarchical active learning to identify stage-specific conditions for selective C–Cl activation in polychloroarenes.
 
 ## Search-space definition
